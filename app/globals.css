@@ -1,7 +1,7 @@
 /* Hallmark · macrostructure: Problem → fix, bespoke (v10) · genre: editorial · studied: yes · DNA-source: image (Syed's PDF field guide)
  * hero: "Your business is better than it looks online." in white, "We fix that." in orange, the founder's portrait with one client card where ASRG, MAA and Suri take turns, the three problems as numbered fix cells · nav: N10 scroll-morph · footer: Ft5 statement + mono meta row
  * motif: every chapter answers "what does this fix?"; mono orange labels, orange left rules on cards, big orange step numerals, one orange phrase per title
- * theme: studied-DNA · vibe: "black, white, one orange" · canvas oklch(0.145 0 0) · night oklch(0 0 0) · ink oklch(0.97 0 0) · orange oklch(0.70 0.20 40)
+ * theme: studied-DNA · vibe: "white, purple, black" · canvas oklch(0.995 0 0) · night oklch(0 0 0) · ink oklch(0.16 0 0) · purple oklch(0.50 0.25 292)
  * type: Cormorant Garamond 500 (display, roman only) + Hanken Grotesk (body) + Geist Mono (labels) · axes: dark / high-contrast-serif / warm
  * contrast (WCAG 2.1): ink/canvas 18.2 · ink/card 16.4 · muted/canvas 9.2 (7.5 on wells) · faint/canvas 5.9 (4.8 on wells) · orange text/canvas 7.9 (6.4 on wells) · black type/orange btn 6.8 · orange fill/canvas 6.8
  * pre-emit critique: P5 H5 E4 S5 R4 V4
@@ -9,7 +9,13 @@
 @import "tailwindcss";
 
 /*
-  SAMPeer Studio, BLACK, WHITE AND ONE ORANGE.
+  SAMPeer Studio v11: WHITE, PURPLE, BLACK (Syed, 2026-12-02).
+
+  White is the ground, purple (the logo ribbon) is the one accent, black
+  carries type and the .night panels. White type on the purple fill passes AA.
+  The paragraph below is the v10 history.
+
+  v10: BLACK, WHITE AND ONE ORANGE.
 
   Three hues and nothing else (Syed, 2026-11-22, after his PDF field guide).
   Every neutral is zero-chroma: shades of black for the ground, cards and
@@ -28,19 +34,19 @@
 */
 
 @theme {
-  --color-canvas: oklch(0.145 0 0); /* black ground, #0a0a0a */
-  --color-elevated: oklch(0.205 0 0); /* cards, #171717 */
-  --color-elevated-2: oklch(0.25 0 0); /* hover, pressed, media wells */
-  --color-ink: oklch(0.97 0 0); /* white type */
-  --color-muted: oklch(0.76 0 0); /* secondary copy, 9.2:1 */
-  --color-faint: oklch(0.64 0 0); /* meta and captions, 5.9:1 */
-  --color-line: oklch(0.3 0 0); /* hairlines */
-  --color-accent: oklch(0.7 0.2 40); /* orange: fills, rules, markers */
-  --color-accent-text: oklch(0.74 0.18 46); /* orange that reads at small sizes, 7.9:1 */
-  --color-accent-solid: oklch(0.7 0.2 40); /* the button: orange fill */
-  --color-accent-dim: oklch(0.64 0.2 37); /* pressed */
-  --color-accent-soft: oklch(0.7 0.2 40 / 0.14); /* tints and chips */
-  --color-accent-ink: oklch(0.145 0 0); /* black type on the orange fill */
+  --color-canvas: oklch(0.995 0 0); /* white ground */
+  --color-elevated: oklch(0.965 0 0); /* cards */
+  --color-elevated-2: oklch(0.935 0 0); /* hover, pressed, media wells */
+  --color-ink: oklch(0.16 0 0); /* near-black type */
+  --color-muted: oklch(0.42 0 0); /* secondary copy */
+  --color-faint: oklch(0.5 0 0); /* meta and captions */
+  --color-line: oklch(0.9 0 0); /* hairlines */
+  --color-accent: oklch(0.5 0.25 292); /* purple: fills, rules, markers */
+  --color-accent-text: oklch(0.47 0.24 292); /* purple that reads at small sizes */
+  --color-accent-solid: oklch(0.5 0.25 292); /* the button: purple fill */
+  --color-accent-dim: oklch(0.43 0.24 292); /* pressed */
+  --color-accent-soft: oklch(0.5 0.25 292 / 0.1); /* tints and chips */
+  --color-accent-ink: oklch(1 0 0); /* white type on the purple fill */
 
   /* kept as a name for the rules that used the logo sweep; now plain ink */
   --gradient-ribbon: linear-gradient(currentColor, currentColor);
@@ -69,7 +75,7 @@
 :root {
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-kinetic: 0.9s;
-  --shadow-tint: oklch(0 0 0 / 0.6); /* shadows read as depth on black */
+  --shadow-tint: oklch(0 0 0 / 0.14); /* soft shadows on white */
   --glint: oklch(1 0 0 / 0.28);
   --footer-h: min(34rem, 82svh);
   /* the intro curtain's whole life; mirrors INTRO_MS in lib/constants.ts */
@@ -85,7 +91,7 @@
 html {
   background: var(--color-canvas);
   color: var(--color-ink);
-  color-scheme: dark;
+  color-scheme: light;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   scroll-padding-top: 6rem; /* clear the floating nav pill on anchor jumps */
@@ -135,6 +141,16 @@ body {
   --color-elevated: oklch(0.19 0 0);
   --color-elevated-2: oklch(0.24 0 0);
   --color-line: oklch(0.28 0 0);
+  --color-ink: oklch(0.97 0 0);
+  --color-muted: oklch(0.76 0 0);
+  --color-faint: oklch(0.64 0 0);
+  --color-accent: oklch(0.6 0.25 293);
+  --color-accent-text: oklch(0.76 0.15 298);
+  --color-accent-solid: oklch(0.55 0.25 293);
+  --color-accent-dim: oklch(0.5 0.25 293);
+  --color-accent-soft: oklch(0.6 0.25 293 / 0.2);
+  --color-accent-ink: oklch(1 0 0);
+  --shadow-tint: oklch(0 0 0 / 0.6);
   color-scheme: dark;
   color: var(--color-ink);
 }

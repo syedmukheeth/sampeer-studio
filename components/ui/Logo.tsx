@@ -1,30 +1,25 @@
 /** The S-ribbon mark on its own, for the nav and the intro curtain.
  *
- *  The source PNG is a glossy violet ribbon with a real alpha channel. The
- *  site no longer has a violet anywhere, so the mark is drawn flat in the
- *  current text colour: the PNG is used only as a mask, which keeps its exact
- *  silhouette and lets it follow the ink (ink on paper, ivory at
- *  night). The file itself is untouched.
+ *  v11 (white, purple, black): the mark is shown in its own glossy purple,
+ *  from `public/brand/mark-480.png` (a 4x-upscaled, edge-smoothed master
+ *  lives beside it as `mark.png`). It reads on the white ground and on the
+ *  black night panels alike.
  *
  *  Size with a height utility; the width follows the mark's own ratio. */
 const RATIO = 281 / 480; // the PNG's real pixels, width / height
 
 export function Logo({ className = "" }: { className?: string; sizes?: string }) {
   return (
-    <span
+    // eslint-disable-next-line @next/next/no-img-element -- tiny fixed-size raster, no layout shift
+    <img
+      src="/brand/mark-480.png"
+      alt=""
       aria-hidden
-      className={`inline-block bg-current ${className}`}
-      style={{
-        aspectRatio: RATIO,
-        WebkitMaskImage: "url(/logo-mark.png)",
-        maskImage: "url(/logo-mark.png)",
-        WebkitMaskSize: "contain",
-        maskSize: "contain",
-        WebkitMaskRepeat: "no-repeat",
-        maskRepeat: "no-repeat",
-        WebkitMaskPosition: "center",
-        maskPosition: "center",
-      }}
+      width={281}
+      height={480}
+      decoding="async"
+      className={`inline-block select-none ${className}`}
+      style={{ aspectRatio: RATIO }}
     />
   );
 }

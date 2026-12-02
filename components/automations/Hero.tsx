@@ -26,11 +26,11 @@ export function Hero() {
         squareSize={72}
         direction="diagonal"
         // The canvas cannot read CSS custom properties, so these are the
-        // sanctioned literal copies of --color-ink (white, oklch 0.97 0 0
-        // = rgb 245 245 245) and --color-accent (orange, oklch 0.7 0.2 40 =
-        // rgb 255 103 40) at low alpha.
-        borderColor="rgba(245, 245, 245, 0.07)"
-        hoverFillColor="rgba(255, 103, 40, 0.16)"
+        // sanctioned literal copies of --color-ink (near-black, oklch 0.16 0 0
+        // = rgb 14 14 14) and --color-accent (purple, oklch 0.5 0.25 292 =
+        // rgb 112 48 232) at low alpha.
+        borderColor="rgba(14, 14, 14, 0.07)"
+        hoverFillColor="rgba(112, 48, 232, 0.12)"
         shape="square"
       />
       {/* mobile gets the static ruling: no per-frame canvas on a phone */}

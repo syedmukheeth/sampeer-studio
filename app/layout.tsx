@@ -101,7 +101,7 @@ function safeJsonLd(data: unknown) {
 // pair in app/manifest.ts) are the sanctioned copies; change them together.
 export const viewport: Viewport = {
   themeColor: "#000000",
-  colorScheme: "dark",
+  colorScheme: "light",
 };
 
 export default function RootLayout({
