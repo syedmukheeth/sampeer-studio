@@ -5,7 +5,7 @@
  * public/brand/instagram/, app/icon.png, public/logo.png and the OG card.
  * Needs Chrome at the path below and network access for Google Fonts. */
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync, rmSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import sharp from "sharp";
@@ -33,9 +33,9 @@ const C = {
   muted: "#4d4d4d", // oklch(0.42 0 0)
   black: "#000000",
 };
-const MARK = `file:///${OUT}/mark.png`;
-const MARK_W = `file:///${OUT}/mark-white.png`;
-const MARK_K = `file:///${OUT}/mark-black.png`;
+const MARK = `file:///${OUT}/mark.svg`;
+const MARK_W = `file:///${OUT}/mark-white.svg`;
+const MARK_K = `file:///${OUT}/mark-black.svg`;
 const TAGLINE = "Get noticed. Remembered. Chosen.";
 
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -83,65 +83,30 @@ async function save(name, w, h, html, opts = {}) {
 const icon = (Cmp, size, color, weight = "light") =>
   renderToStaticMarkup(h(Cmp, { size, color, weight }));
 
-/* ------------------------------------------------------ one-colour marks */
-/** Any background pixel the outside cannot reach is a hole in the ribbon:
- *  the source's glossy tip leaves one. Flood from the border, fill the rest. */
-function fillHoles(buf, w, h) {
-  const seen = new Uint8Array(w * h);
-  const stack = [];
-  const push = (i) => {
-    if (!seen[i] && buf[i] < 128) {
-      seen[i] = 1;
-      stack.push(i);
-    }
-  };
-  for (let x = 0; x < w; x++) {
-    push(x);
-    push((h - 1) * w + x);
-  }
-  for (let y = 0; y < h; y++) {
-    push(y * w);
-    push(y * w + w - 1);
-  }
-  while (stack.length) {
-    const i = stack.pop();
-    const x = i % w;
-    if (x > 0) push(i - 1);
-    if (x < w - 1) push(i + 1);
-    if (i >= w) push(i - w);
-    if (i < w * (h - 1)) push(i + w);
-  }
-  const out = Buffer.from(buf);
-  for (let i = 0; i < w * h; i++) if (!seen[i]) out[i] = 255;
-  return out;
-}
-
-async function monoMarks() {
-  // sharp applies each operation once per pipeline, so every step of the
-  // morphological close (threshold, dilate, erode, antialias) is its own pass.
-  const { width, height } = await sharp(`${OUT}/mark.png`).metadata();
-  const raw = { raw: { width, height, channels: 1 } };
-  const pass = (buf, fn) => fn(sharp(buf, raw)).toColourspace("b-w").raw().toBuffer();
-  let alpha = await sharp(`${OUT}/mark.png`).extractChannel(3).toColourspace("b-w").raw().toBuffer();
-  alpha = await pass(alpha, (s) => s.threshold(45));
-  alpha = fillHoles(alpha, width, height);
-  alpha = await pass(alpha, (s) => s.blur(10));
-  alpha = await pass(alpha, (s) => s.threshold(30)); // dilate: closes the notches
-  alpha = await pass(alpha, (s) => s.blur(10));
-  alpha = await pass(alpha, (s) => s.threshold(225)); // erode back to the edge
-  alpha = await pass(alpha, (s) => s.blur(1.3)); // antialias
-  alpha = await sharp(alpha, raw).png().toBuffer();
-  for (const [name, rgb] of [
-    ["mark-white", { r: 255, g: 255, b: 255 }],
-    ["mark-black", { r: 13, g: 13, b: 13 }],
-    ["mark-purple-flat", { r: 111, g: 39, b: 225 }],
+/* ---------------------------------------------- master mark and exports */
+/* public/brand/mark.svg is the master: a vector redraw of the original
+ * ribbon (silhouette traced from the source PNG, the ragged tip rebuilt as a
+ * clean point, each face filled with its own gradient). Everything else is
+ * cut from it: the one-colour marks reuse its silhouette and tip paths, and
+ * the PNGs are rasterised from it. */
+async function markExports() {
+  const svg = readFileSync(`${OUT}/mark.svg`, "utf8");
+  const clip = (id) => svg.match(new RegExp(`<clipPath id="${id}">([\\s\\S]*?)</clipPath>`))[1];
+  const keep = clip("sp-k").match(/d="([^"]+)"/)[1];
+  const shape = [...clip("sp-s").matchAll(/d="([^"]+)"/g)].map((m) => m[1]);
+  for (const [name, fill] of [
+    ["mark-white", "#ffffff"],
+    ["mark-black", C.ink],
+    ["mark-purple-flat", C.purple],
   ]) {
-    await sharp({ create: { width, height, channels: 3, background: rgb } })
-      .joinChannel(alpha)
-      .png({ compressionLevel: 9 })
-      .toFile(`${OUT}/${name}.png`);
-    console.log("wrote", `public/brand/${name}.png`);
+    const mono = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1124 1920" width="1124" height="1920"><defs><clipPath id="k"><path d="${keep}"/></clipPath></defs><g clip-path="url(#k)" fill="${fill}">${shape.map((d) => `<path d="${d}"/>`).join("")}</g></svg>`;
+    writeFileSync(`${OUT}/${name}.svg`, mono);
+    await sharp(Buffer.from(mono), { density: 144 }).resize({ height: 1920 }).png({ compressionLevel: 9 }).toFile(`${OUT}/${name}.png`);
+    console.log("wrote", `public/brand/${name}.svg + .png`);
   }
+  await sharp(Buffer.from(svg), { density: 144 }).resize({ height: 1920 }).png({ compressionLevel: 9 }).toFile(`${OUT}/mark.png`);
+  await sharp(Buffer.from(svg), { density: 72 }).resize({ height: 480 }).png({ compressionLevel: 9 }).toFile(`${OUT}/mark-480.png`);
+  console.log("wrote public/brand/mark.png + mark-480.png");
 }
 
 /* --------------------------------------------------------------- lockups */
@@ -172,7 +137,7 @@ function lockupV({ bg, ink, sub, mark = MARK, s = 1600 }) {
   );
 }
 
-function appIcon(s, { radius = 0.225, pad = 0.2, bg = C.white, mark = MARK } = {}) {
+function appIcon(s, { radius = 0.225, pad = 0.2, bg = C.black, mark = MARK } = {}) {
   return page(
     s,
     s,
@@ -389,7 +354,17 @@ function og() {
 }
 
 /* ------------------------------------------------------------------- run */
-await monoMarks();
+// `node scripts/brand-kit.mjs --icons` re-renders only the app icons.
+const ONLY_ICONS = process.argv.includes("--icons");
+await markExports();
+await save("app-icon", 1024, 1024, appIcon(1024), { transparent: true });
+await save("icon", 512, 512, appIcon(512), { transparent: true, to: `${ROOT}/app/icon.png` });
+await save("apple-icon", 180, 180, appIcon(180, { radius: 0 }), { to: `${ROOT}/app/apple-icon.png` });
+await save("logo", 512, 512, appIcon(512, { radius: 0 }), { to: `${ROOT}/public/logo.png` });
+if (ONLY_ICONS) {
+  rmSync(TMP, { recursive: true, force: true });
+  process.exit(0);
+}
 
 await save("logo-horizontal-paper", 2400, 900, lockupH({ bg: C.white, ink: C.ink, sub: C.muted }));
 await save("logo-horizontal-black", 2400, 900, lockupH({ bg: C.black, ink: "#ffffff", sub: "#9a9a9a" }));
@@ -399,10 +374,6 @@ await save("logo-stacked-paper", 1600, 1600, lockupV({ bg: C.white, ink: C.ink, 
 await save("logo-stacked-black", 1600, 1600, lockupV({ bg: C.black, ink: "#ffffff", sub: "#9a9a9a" }));
 await save("logo-stacked-violet", 1600, 1600, lockupV({ bg: C.purple, ink: "#ffffff", sub: "#e6dcff", mark: MARK_W }));
 
-await save("app-icon", 1024, 1024, appIcon(1024), { transparent: true });
-await save("icon", 512, 512, appIcon(512), { transparent: true, to: `${ROOT}/app/icon.png` });
-await save("apple-icon", 180, 180, appIcon(180, { radius: 0 }), { to: `${ROOT}/app/apple-icon.png` });
-await save("logo", 512, 512, appIcon(512, { radius: 0 }), { to: `${ROOT}/public/logo.png` });
 
 await save("brand-kit", 2400, 4090, board());
 
