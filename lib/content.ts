@@ -184,7 +184,7 @@ export const WORK_HEADER = {
   eyebrow: "The proof",
   /** the marked phrase is set in orange */
   title: { before: "Real clients. ", mark: "Live today.", after: "" },
-  sub: "Every site below is live. Where the owners spoke on camera, their words sit beside the work.",
+  sub: "Every site below is live. Where clients gave us their words, they sit beside the work.",
 } as const;
 
 export const WORK_GROUPS: { kind: ProjectKind; title: string; note: string }[] = [
@@ -738,7 +738,8 @@ export const REELS = [
 ] as const;
 
 /* ------------------------------------------------------------ clients */
-/* What two clients told us on camera, condensed and translated from Urdu.
+/* What clients told us: two on camera, condensed and translated from Urdu,
+ * and one in writing, quoted word for word with the full review attached.
  * Each statement keeps only what they actually said (checked against the
  * transcripts); nothing is added. The loops are four silent seconds of each
  * client, cropped to the client and Syed, with no audio track and no
@@ -748,10 +749,15 @@ export type ClientWord = {
   slug: string;
   name: string;
   role: string;
-  place: string;
+  place?: string;
   statement: string;
-  loop: string;
-  poster: string;
+  /** silent clip and its still; a written review has neither */
+  loop?: string;
+  poster?: string;
+  /** replaces CLIENT_WORDS.note when the words were not said on camera */
+  note?: string;
+  /** a written review in full, one entry per paragraph */
+  full?: string[];
   /** links the client to a project in WORK */
   workId: string;
   /** on home, show the founder film in this client's frame instead of the
@@ -759,7 +765,8 @@ export type ClientWord = {
   film?: boolean;
 };
 
-/** The label every client statement carries, wherever it appears. */
+/** The label every client statement carries, wherever it appears. The note
+ *  is for the camera statements. */
 export const CLIENT_WORDS = {
   label: "In their words",
   note: "Said on camera in Kurnool. Condensed and translated from Urdu.",
@@ -788,6 +795,22 @@ export const CLIENTS: ClientWord[] = [
     poster: "/clients/asrg.v1.webp",
     workId: "asrg",
     film: true,
+  },
+  {
+    slug: "aspirepath",
+    name: "P. Pranay Kumar Reddy",
+    role: "Founder, AspirePath",
+    statement:
+      "What makes your work stand out is that you focus not just on developing a website but also on understanding the purpose behind it … I would definitely recommend your services to founders, entrepreneurs and businesses.",
+    note: "Written by the client. Shortened here, in full below.",
+    full: [
+      "Working with you on AspirePath has been a great experience. What I appreciated most was your ability to understand my vision, translate my requirements into practical solutions and adapt to the evolving needs of the platform.",
+      "Throughout the development journey, your responsiveness, technical expertise, problem-solving approach and willingness to implement new ideas and improvements have been valuable. I particularly appreciated your patience and flexibility whenever I came up with new requirements or requested changes.",
+      "What makes your work stand out is that you focus not just on developing a website but also on understanding the purpose behind it and delivering solutions that align with the client's vision.",
+      "I would definitely recommend your services to founders, entrepreneurs and businesses looking for website development, automation and reliable technical solutions.",
+      "Thank you for being a valuable part of AspirePath's development journey. Looking forward to achieving more milestones together.",
+    ],
+    workId: "aspirepath",
   },
 ];
 

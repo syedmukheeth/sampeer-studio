@@ -249,7 +249,7 @@ export function CaseStudy({ data }: { data: CaseStudyData }) {
  *  labelled as such. Concept builds have no client, so nothing renders. */
 function ClientSays({ slug }: { slug: string }) {
   const words = CLIENTS.find((c) => c.workId === slug);
-  if (!words) return null;
+  if (!words?.loop || !words.poster) return null;
   return (
     <Section>
       <Reveal>

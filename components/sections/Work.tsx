@@ -81,8 +81,9 @@ function useStillRef() {
   return { reduce, still };
 }
 
-/** What a client said about this project on camera, beside a few silent
- *  seconds of them. Condensed and translated, and labelled as such. */
+/** What a client said about this project. On camera: beside a few silent
+ *  seconds of them, condensed and translated, and labelled as such. In
+ *  writing: the quote alone, with the full review one tap away. */
 function ClientWords({ words }: { words: ClientWord }) {
   const frame =
     "relative aspect-4/5 w-28 shrink-0 self-start overflow-hidden rounded-xl border border-line bg-elevated-2 md:w-40 xl:w-52";
@@ -95,11 +96,11 @@ function ClientWords({ words }: { words: ClientWord }) {
             <FilmToggle className="absolute right-2 bottom-2 h-9 w-9" />
           </div>
         </FilmProvider>
-      ) : (
+      ) : words.loop && words.poster ? (
         <div className={frame}>
           <ClientLoop src={words.loop} poster={words.poster} sizes="(min-width: 1280px) 208px, 160px" />
         </div>
-      )}
+      ) : null}
       <div className="min-w-0">
         <p className="font-sans text-sm text-faint">{CLIENT_WORDS.label}</p>
         <blockquote className="mt-2">
@@ -113,7 +114,19 @@ function ClientWords({ words }: { words: ClientWord }) {
           <span className="font-sans text-sm font-semibold text-ink">{words.name}</span>
           <span className="font-sans text-[13px] text-faint">{words.role}</span>
         </figcaption>
-        <p className="mt-2 font-sans text-xs leading-relaxed text-faint">{CLIENT_WORDS.note}</p>
+        <p className="mt-2 font-sans text-xs leading-relaxed text-faint">{words.note ?? CLIENT_WORDS.note}</p>
+        {words.full ? (
+          <details className="mt-3">
+            <summary className="w-fit cursor-pointer py-2 font-sans text-sm font-medium text-ink">
+              Read the full review
+            </summary>
+            <div className="mt-2 max-w-[62ch] space-y-4 border-l border-line pl-4 font-sans text-base leading-relaxed text-muted">
+              {words.full.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </details>
+        ) : null}
       </div>
     </figure>
   );
