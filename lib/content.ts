@@ -198,7 +198,8 @@ export const WORK_GROUPS: { kind: ProjectKind; title: string; note: string }[] =
 ];
 
 /* Client work leads with the deepest proof: ASRG (a case study and the
- * owner's own words), then MAA (the owners' words), then Suri. */
+ * owner's own words), then MAA (the owners' words), then Suri, then
+ * AspirePath. */
 export const WORK: LiveProject[] = [
   {
     id: "asrg",
@@ -236,6 +237,18 @@ export const WORK: LiveProject[] = [
     poster: "/work/suri.webp",
     built: "A public record of a community leader's work, every entry linked to the press that reported it.",
     fixed: "Years of community work, scattered across press reports.",
+  },
+  {
+    id: "aspirepath",
+    kind: "client",
+    client: "AspirePath",
+    category: "Career platform · Students",
+    description:
+      "A free career platform for college students, upgraded with its founder. Skills, projects, resume, placement prep and jobs in one place.",
+    url: "https://aspirespath.com/",
+    poster: "/work/aspirepath.webp",
+    built: "A full upgrade of a free career platform. Skills, projects, resume, placement prep and jobs in one place.",
+    fixed: "Placement prep, scattered across websites, PDFs and group chats.",
   },
   {
     id: "business-sos",
@@ -824,7 +837,7 @@ export const ABOUT = {
   proof: [
     { value: "8.7K+", label: "LinkedIn followers" },
     { value: "350K+", label: "Monthly impressions" },
-    { value: "3", label: "Client sites live" },
+    { value: "4", label: "Client sites live" },
   ],
 } as const;
 
