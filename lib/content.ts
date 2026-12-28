@@ -2,7 +2,7 @@
  * SINGLE SOURCE OF CONTENT for the whole site.
  * Components read from here, no copy hardcoded in JSX. The site speaks as the
  * studio ("we"); the founder section and the footer credit are Syed's own
- * first person. No line claims a team size either way.
+ * first person. The team section names the two people who run it.
  *
  * Every image referenced here is a local /public asset, no remote hosts, so
  * next/image needs no remotePatterns and never fetches third-party bytes.
@@ -853,7 +853,7 @@ export const ABOUT = {
   cta: { label: "Start a project", href: "#contact" },
   body: [
     "I'm Syed Mukheeth. I started SAMPeer Studio in Kurnool to make good businesses impossible to overlook.",
-    "I lead every project personally: the strategy, the story, the build and the systems behind it. You talk to me from the first call to long after launch.",
+    "I plan and design every project, and write the backend behind it. Shaik Faisal Ahmed, our CTO, builds the front end and keeps it fast and running. You talk to me from the first call to long after launch.",
     "Do it right, and a business stops asking for attention and starts earning it.",
   ],
   /** the founder's own reach, his numbers rather than the studio's */
@@ -861,6 +861,27 @@ export const ABOUT = {
     { value: "8.7K+", label: "LinkedIn followers" },
     { value: "350K+", label: "Monthly impressions" },
     { value: "4", label: "Client sites live" },
+  ],
+} as const;
+
+/** Who runs the studio. */
+export const TEAM = {
+  title: { before: "The people ", mark: "behind the studio", after: "." },
+  people: [
+    {
+      name: "Syed Abdul Mukheeth Peer",
+      role: "CEO",
+      photo: "/founder/team-syed.v1.webp",
+      alt: "Syed Abdul Mukheeth Peer in an open beige shirt, arms crossed",
+      line: "Plans and designs every site, and writes the backend behind it.",
+    },
+    {
+      name: "Shaik Faisal Ahmed",
+      role: "CTO",
+      photo: "/founder/team-faisal.v1.webp",
+      alt: "Shaik Faisal Ahmed in a black hoodie",
+      line: "Builds the front end and keeps every site fast and running after launch.",
+    },
   ],
 } as const;
 
@@ -966,7 +987,7 @@ export const FAQ = {
   items: [
     {
       q: "Who will I actually work with?",
-      a: "With Syed, the founder. Syed leads every project personally: the strategy, the story, the build and the systems behind it. You talk to the founder from the first call to long after launch.",
+      a: "With Syed, the founder and CEO, and Shaik Faisal Ahmed, the CTO. Syed plans and designs every project and writes the backend behind it. Faisal builds the front end and keeps it fast and running. You talk to Syed from the first call to long after launch.",
     },
     {
       q: "How much does it cost?",

@@ -4,6 +4,7 @@ import { Work } from "@/components/sections/Work";
 import { Offer } from "@/components/sections/Offer";
 import { HowWeWork } from "@/components/sections/HowWeWork";
 import { About } from "@/components/sections/About";
+import { Team } from "@/components/sections/Team";
 import { Faq } from "@/components/sections/Faq";
 import { CtaSection } from "@/components/ui/CtaSection";
 import { CTA as CTA_CONTENT, FOUNDER } from "@/lib/content";
@@ -14,7 +15,7 @@ import { Footer } from "@/components/sections/Footer";
    hero: the promise, the real client names and the founder's face. Then the
    evidence before any further claim (the live work, each client's own words
    beside it); what we sell, one service at a time; how we work, staying
-   included; the founder; the questions a buyer asks; and the ask. Night opens
+   included; the founder, then the two who run it; the questions a buyer asks; and the ask. Night opens
    the page, folds into a card, returns as the proof cards in Services and
    closes it as the footer. */
 export default function Home() {
@@ -27,6 +28,7 @@ export default function Home() {
         <Offer />
         <HowWeWork />
         <About />
+        <Team />
         <Faq />
         <CtaSection
           id="contact"
